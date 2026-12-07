@@ -26,7 +26,8 @@ local debounce_ms = 2000
 
 local running = false
 local pending = false
-local timer = assert(vim.uv.new_timer())
+local timer = vim.uv.new_timer()
+if not timer then error('orgsync: failed to create timer') end
 
 ---@param resync boolean
 local function org_sync(resync)
