@@ -6,7 +6,7 @@ require 'custom.plugins.dap'
 require('custom.mason').ensure {
   'intelephense',
   'php-debug-adapter',
-  'laravel-lsp',
+  'laravel_lsp',
   'blade-formatter',
 }
 -- 2. LSP
