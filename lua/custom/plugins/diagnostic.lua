@@ -8,4 +8,5 @@ require("tiny-inline-diagnostic").setup({
 
 vim.diagnostic.config({
   virtual_text = false, -- disable the default virtual text
+  virtual_lines = { current_line = true },
 })

@@ -88,3 +88,7 @@ vim.api.nvim_create_autocmd('BufWritePost', {
 vim.api.nvim_create_user_command('OrgSyncResync', function() org_sync(true) end, {
   desc = 'Initialise/repair rclone bisync for ~/org (runs with --resync)',
 })
+-- blink.cmp source , on in evry buffer
+require('blink.cmp').add_source_provider('org', { name = 'Org', module = 'org.completion.blink' })
+require('blink.cmp').add_filetype_source('org', 'org')
+-- vim: ts=2 sts=2 sw=2 et
