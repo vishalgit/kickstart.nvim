@@ -17,4 +17,14 @@ vim.g.rustaceanvim = {
     },
   },
 }
+
+local conform = require 'conform'
+conform.formatters_by_ft.rust = { 'rustfmt', 'leptosfmt' }
+conform.formatters.leptosfmt = {
+  command = 'leptosfmt',
+  args = { '--stdin', '-' },
+  stdin = true,
+  ---@diagnostic disable-next-line: need-check-nil
+  condition = function() return vim.fn.executable 'leptosfmt' == 1 end,
+}
 -- vim: sts=2 ts=2 sw=2 et

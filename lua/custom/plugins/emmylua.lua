@@ -1,28 +1,7 @@
 vim.lsp.enable('lua_ls', false)
-local registry = require 'mason-registry'
-registry.refresh(function()
-  local ok, pkg = pcall(registry.get_package, 'emmylua_ls')
-  if not ok then
-    vim.notify('mason: no emmylua_ls package in the registry', vim.log.levels.ERROR)
-    return
-  end
-  if pkg:is_installed() or pkg:is_installing() then return end
-  vim.notify 'mason: installing emmylua_ls'
-  pkg:install({}, 
-    ---@param success boolean
-    ---@param err any
-    function(success, err)
-    vim.schedule(function()
-      if success then
-        vim.notify 'mason: installed emmylua_ls'
-        vim.lsp.enable 'emmylua_ls'
-      else
-        vim.notify('mason: failed to install emmylua_ls: ' .. tostring(err), vim.log.levels.ERROR)
-      end
-    end)
-  end)
+require('custom.mason').ensure({'emmylua_ls'}, function()
+  vim.lsp.enable 'emmylua_ls'
 end)
-
 vim.lsp.config('emmylua_ls', {
   cmd = { vim.fn.stdpath 'data' .. '/mason/bin/emmylua_ls'},
  capabilities = require('blink.cmp').get_lsp_capabilities(),
@@ -44,4 +23,3 @@ vim.lsp.config('emmylua_ls', {
       })
  end,
 })
-vim.lsp.enable 'emmylua_ls'
