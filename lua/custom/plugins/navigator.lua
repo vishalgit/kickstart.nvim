@@ -1,4 +1,4 @@
-
+if true then return end
 -- This is used to navigate seamlessly in neovim and tmux
 vim.pack.add {
   { src = 'https://github.com/alexghergh/nvim-tmux-navigation' },
