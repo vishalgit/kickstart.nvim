@@ -72,6 +72,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 })
 vim.api.nvim_create_autocmd('FileType', {
   group = vim.api.nvim_create_augroup('custom-stylelint-keymaps', { clear = true }),
+  pattern = { 'css', 'scss' },
   callback = function(args)
     vim.keymap.set('n', '<leader>cs', function() require('conform').format { bufnr = args.buf, formatters = { 'stylelint' } } end, {
       buf = args.buf,
