@@ -59,8 +59,26 @@ vim.lsp.enable {
   'jsonls',
 }
 
-vim.keymap.set('n', '<leader>cx', '<cmd>LspOxlintFixAll<CR>', { desc = 'Oxlint: fix all' })
-
+vim.api.nvim_create_autocmd('LspAttach', {
+  group = vim.api.nvim_create_augroup('custom-oxlint-keymaps', { clear = true }),
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if not client or client.name ~= 'oxlint' then return end
+    vim.keymap.set('n', '<leader>cx', '<cmd>LspOxlintFixAll<CR>', {
+      buf = args.buf,
+      desc = 'Oxlint: fix all',
+    })
+  end,
+})
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('custom-stylelint-keymaps', { clear = true }),
+  callback = function(args)
+    vim.keymap.set('n', '<leader>cs', function() require('conform').format { bufnr = args.buf, formatters = { 'stylelint' } } end, {
+      buf = args.buf,
+      desc = 'Oxlint: fix all',
+    })
+  end,
+})
 -- 3. Formatting
 local conform = require 'conform'
 for _, ft in ipairs {
