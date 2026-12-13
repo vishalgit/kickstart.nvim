@@ -17,10 +17,6 @@ vim.o.expandtab = true
 -- [[ Windows keymaps ]]
 vim.keymap.set('n', '|', '<cmd>vsplit<CR>', { desc = 'Vertical split' })
 vim.keymap.set('n', '_', '<cmd>split<CR>', { desc = 'Horizontal split' })
-vim.keymap.set('n', '<M-H>', '3<C-w><', { desc = 'Shrink window width' })
-vim.keymap.set('n', '<M-L>', '3<C-w>>', { desc = 'Grow window width' })
-vim.keymap.set('n', '<M-J>', '3<C-w>-', { desc = 'Shrink window height' })
-vim.keymap.set('n', '<M-K>', '3<C-w>+', { desc = 'Grow window height' })
 
 -- [[ Visible split lines ]] re-applied after every :colorscheme
 local function win_seperator() vim.api.nvim_set_hl(0, 'WinSeperator', { fg = '#7aa2f7', bg = 'NONE' }) end
