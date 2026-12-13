@@ -25,6 +25,16 @@ vim.api.nvim_create_autocmd('ColorScheme', {
   group = vim.api.nvim_create_augroup('custom-win-seperator', { clear = true }),
   callback = win_seperator,
 })
+vim.api.nvim_create_autocmd('TextYankPost', {
+  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
+  callback = function()
+    if vim.hl.hl_op then
+      vim.hl.hl_op { higroup = "IncSearch", timeout = 200 }
+    else
+      vim.hl.on_yank { higroup = 'IncSearch', timeout = 200}
+    end
+  end, 
+})
 
 -- [[ Telecope overrides ]] same lhs = replaces kickstart's mapping
 local builtin = require 'telescope.builtin'
