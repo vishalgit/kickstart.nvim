@@ -3,7 +3,7 @@
 -- [[ Snippets ]] --
 vim.pack.add { 'https://github.com/rafamadriz/friendly-snippets' }
 local vscode_loader = require 'luasnip.loaders.from_vscode'
-vscode_loader.lazy_load { path = { vim.fn.stdpath 'config' .. '/snippets' } }
+vscode_loader.lazy_load { paths = { vim.fn.stdpath 'config' .. '/snippets' } }
 vscode_loader.lazy_load()
 
 -- blink.cmp config table is live after setup()
