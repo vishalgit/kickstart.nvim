@@ -31,7 +31,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     if vim.hl.hl_op then
       vim.hl.hl_op { higroup = "IncSearch", timeout = 200 }
     else
-      vim.hl.on_yank { higroup = 'IncSearch', timeout = 200}
+      vim.hl.on_yank() 
     end
   end, 
 })
